@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>NOSSA HISTÓRIA — 13.12 ❤️</title>
+<meta name="claude:search" content="Site romântico privado com login, contador desde 13/12/2025, linha do tempo, galeria de fotos, cartões de motivos, carta e mensagem final. Visual em vinho, rosé e dourado com tema de joaninha, fotos do casal e música suave de piano.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap">
+<style>
+:root{--wine:#641E32;--rose:#E8B7C1;--blush:#F8E8EC;--ivory:#FFFDFB;--gold:#C6A15B;--ink:#3a1420;--red:#c8102e;--lbimg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cellipse cx='20' cy='24' rx='15' ry='14' fill='%23c8102e'/%3E%3Ccircle cx='20' cy='9' r='6' fill='%231a1012'/%3E%3Cpath d='M20 10v28' stroke='%231a1012' stroke-width='1.6'/%3E%3Ccircle cx='13' cy='20' r='2.6' fill='%231a1012'/%3E%3Ccircle cx='27' cy='20' r='2.6' fill='%231a1012'/%3E%3Ccircle cx='12' cy='29' r='2.4' fill='%231a1012'/%3E%3Ccircle cx='28' cy='29' r='2.4' fill='%231a1012'/%3E%3C/svg%3E");
+--serif:'Cormorant Garamond',Georgia,serif;--script:'Pinyon Script','Snell Roundhand',cursive;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--serif);font-size:1.25rem;line-height:1.7}
+h1,h2{font-weight:400;margin:0}
+.script{font-family:var(--script);color:var(--wine)}
+section{padding:6rem 1.4rem;position:relative}
+.wrap{max-width:760px;margin:auto}
+.center{text-align:center}
+h2{font-family:var(--script);font-size:clamp(2.4rem,7vw,3.6rem);color:var(--wine);text-align:center;line-height:1.15;margin-bottom:2rem}
+p{margin:0 0 1.1em}
+.gold{display:block;width:90px;height:1px;background:var(--gold);margin:1.6rem auto}
+/* hearts */
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.h{position:absolute;bottom:-30px;color:var(--rose);opacity:0;animation:up linear forwards}
+@keyframes up{10%{opacity:.55}100%{transform:translateY(-110vh) translateX(var(--dx));opacity:0}}
+/* login */
+#login{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:1.4rem;
+background:radial-gradient(circle at 30% 20%,var(--blush),var(--rose) 70%,#d99aa9);transition:opacity 1.4s ease,transform 1.4s ease,filter 1.4s}
+#login.out{opacity:0;transform:scale(1.15);filter:blur(8px);pointer-events:none}
+.card{background:rgba(255,253,251,.82);backdrop-filter:blur(10px);border:1px solid var(--gold);border-radius:6px;padding:2.4rem 1.8rem;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(100,30,50,.25);position:relative;z-index:2}
+.card h1{font-family:var(--script);font-size:2.8rem;color:var(--wine);line-height:1.1}
+.card p{font-style:italic;font-size:1.1rem}
+input{width:100%;padding:.8rem 1rem;margin:.4rem 0;border:1px solid var(--rose);border-radius:4px;background:var(--ivory);font:inherit;color:var(--ink)}
+input:focus,button:focus-visible,.rc:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn{background:var(--wine);color:var(--ivory);border:0;padding:.85rem 1.6rem;font:inherit;font-size:1.1rem;border-radius:40px;cursor:pointer;margin-top:.8rem;transition:transform .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(100,30,50,.3)}
+#err{min-height:1.6em;color:var(--wine);font-style:italic;font-size:1.05rem;margin:.5rem 0 0}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#site{display:none}
+/* hero */
+#hero{min-height:100vh;display:flex;align-items:center;text-align:center;background:linear-gradient(180deg,var(--blush),var(--ivory))}
+#hero h1{font-family:var(--script);font-size:clamp(2.6rem,9vw,5rem);color:var(--wine);line-height:1.1}
+.sub{font-style:italic;font-size:1.4rem;margin-top:1rem}
+.count{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin:2.2rem 0 1.2rem}
+.count div{min-width:78px;padding:.8rem .4rem;border:1px solid var(--gold);border-radius:4px;background:rgba(255,253,251,.8)}
+.count b{display:block;font-size:2rem;font-weight:600;color:var(--wine);line-height:1.1;font-variant-numeric:tabular-nums}
+.count span{font-size:.95rem}
+/* photos */
+.ph{position:relative;border:8px solid var(--ivory);outline:1px solid var(--gold);box-shadow:0 14px 40px rgba(100,30,50,.18);background:linear-gradient(135deg,var(--blush),var(--rose));overflow:hidden;margin:2.2rem auto;max-width:460px;aspect-ratio:4/5}
+.ph.w{aspect-ratio:3/2;max-width:640px}
+.ph img{width:100%;height:auto;display:block;cursor:zoom-in;transition:transform .8s}.ph.has{aspect-ratio:auto}
+.ph img:hover{transform:scale(1.03)}
+.ph.empty::after{content:"❤";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;color:var(--ivory);opacity:.8}
+.cap{display:block;text-align:center;font-style:italic;color:var(--wine);margin:-1.2rem 0 2rem;font-size:1.1rem}
+/* timeline */
+.tl{border-left:1px solid var(--gold);margin-left:.6rem;padding-left:1.6rem}
+.tl article{position:relative;margin-bottom:2.6rem}
+.tl article::before{content:"";position:absolute;left:calc(-1.6rem - 11px);top:.3rem;width:22px;height:22px;background:var(--lbimg) center/contain no-repeat}
+.tl h3{font-family:var(--script);font-size:2rem;color:var(--wine);margin:0 0 .2rem;font-weight:400}
+.date{font-style:italic;color:var(--gold)}
+/* faith */
+#fe{background:var(--wine);color:var(--blush);overflow:hidden}
+#fe h2{color:var(--rose)}
+#fe .notes{position:absolute;inset:0;font-size:2.4rem;color:var(--gold);opacity:.12;pointer-events:none;line-height:2.6;letter-spacing:1.4rem;padding:1rem;word-break:break-all}
+.quote{font-style:italic;font-size:1.5rem;text-align:center;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding:1.4rem 0;margin:2rem 0}
+#fe .ph{border-color:var(--blush)}
+/* reasons */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.rc{perspective:900px;height:150px;cursor:pointer;background:none;border:0;padding:0;font:inherit}
+.rc i{display:block;position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d;font-style:normal}
+.rc.open i{transform:rotateY(180deg)}
+.rc em,.rc u{position:absolute;inset:0;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;border:1px solid var(--gold);border-radius:4px;text-decoration:none;font-style:normal}
+.rc em{background:var(--blush);color:var(--wine);font-size:2rem}
+.rc u{background:var(--wine);color:var(--blush);transform:rotateY(180deg);font-size:1.05rem;line-height:1.35;font-style:italic}
+/* letter */
+.paper{background:var(--blush);border:1px solid var(--rose);padding:2.6rem 1.8rem;box-shadow:0 18px 50px rgba(100,30,50,.18);background-image:repeating-linear-gradient(transparent 0 2.1rem,rgba(198,161,91,.25) 2.1rem calc(2.1rem + 1px))}
+.paper p{font-family:var(--script);font-size:1.7rem;line-height:2.1rem;color:var(--wine)}
+/* final */
+#fim{background:linear-gradient(180deg,var(--ivory),var(--blush));text-align:center}
+#fim h2{font-size:clamp(2.2rem,7vw,3.4rem)}
+#surp{opacity:0;transform:scale(.9);transition:all 2s ease;font-family:var(--script);font-size:clamp(2rem,7vw,3rem);color:var(--wine);margin-top:2rem}
+#surp.on{opacity:1;transform:none}
+.sig{font-family:var(--script);font-size:2.4rem;color:var(--wine)}
+/* ui */
+#top,#mus{position:fixed;right:1rem;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:var(--ivory);color:var(--wine);cursor:pointer;font-size:1.2rem;display:none}
+#top{bottom:calc(1rem + env(safe-area-inset-bottom,0px))}
+#mus{bottom:calc(4.4rem + env(safe-area-inset-bottom,0px))}
+#lb{position:fixed;inset:0;background:rgba(60,10,25,.92);display:none;align-items:center;justify-content:center;z-index:70;padding:1rem;cursor:zoom-out;flex-direction:column;color:var(--blush);font-style:italic}
+#lb img{max-width:100%;max-height:80vh;border:6px solid var(--ivory)}
+.rv{opacity:0;transform:translateY(18px);transition:all 1.1s ease}.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+:root[data-theme="dark"] body{background:var(--ivory)}
+
+.lb{width:100%;height:100%;display:block}.lb.big{width:54px;height:54px;margin:0 auto .5rem}
+.bug{position:absolute;left:-50px;width:32px;height:32px;opacity:.9;animation:crawl linear forwards}
+@keyframes crawl{from{transform:translate(0,0) rotate(90deg)}to{transform:translate(calc(100vw + 100px),var(--ty)) rotate(90deg)}}
+.dots{height:30px;background:radial-gradient(circle,#1a1012 5px,transparent 6px) 0 0/30px 30px,var(--red);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+#lbg{position:absolute;inset:-24px;background-size:cover;background-position:center;filter:blur(16px);opacity:.38}
+.ic{position:absolute;left:0;right:0;bottom:0;padding:2rem .8rem .7rem;color:#fff;font-style:italic;text-align:center;background:linear-gradient(transparent,rgba(60,10,25,.72));pointer-events:none}
+#mus{display:block;z-index:90}
+@media(prefers-reduced-motion:reduce){.bug{display:none}}
+
+/* mais joaninhas animadas */
+#fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:60}
+.flyer{position:absolute;left:-60px;width:38px;height:38px;animation:fly linear forwards;filter:drop-shadow(0 2px 3px rgba(60,10,25,.25))}
+.flyer svg{width:100%;height:100%;display:block;overflow:visible}
+.fl .wl{transform-origin:19px 12px;animation:wl .26s ease-in-out infinite alternate}
+.fl .wr{transform-origin:21px 12px;animation:wr .26s ease-in-out infinite alternate}
+.fl .hw{transform-origin:20px 18px;animation:hw .13s ease-in-out infinite alternate}
+@keyframes wl{from{transform:rotate(0)}to{transform:rotate(-40deg)}}
+@keyframes wr{from{transform:rotate(0)}to{transform:rotate(40deg)}}
+@keyframes hw{from{transform:scaleY(.55)}to{transform:scaleY(1.15)}}
+@keyframes fly{0%{transform:translate(0,0) rotate(75deg)}25%{transform:translate(28vw,calc(var(--ty)*-1)) rotate(35deg)}50%{transform:translate(55vw,var(--ty)) rotate(110deg)}75%{transform:translate(82vw,calc(var(--ty)*-.6)) rotate(55deg)}100%{transform:translate(calc(100vw + 100px),0) rotate(85deg)}}
+.burst{position:absolute;width:20px;height:20px;animation:burst 1.4s ease-out forwards}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) rotate(var(--r)) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1.1)}}
+.bug .lb{animation:wob .45s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg) translateY(-1px)}}
+.rc em .lb{animation:wob 2.2s ease-in-out infinite}
+.rc:nth-child(odd) em .lb{animation-delay:-1.1s}
+.rc:hover em .lb{animation-duration:.5s}
+.lb.big{animation:sway 3.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+h2{position:relative}
+.trail{position:absolute;left:50%;bottom:-1.1rem;width:200px;margin-left:-100px;height:20px;pointer-events:none}
+.trail::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.trail .lb{position:absolute;left:0;top:0;width:20px;height:20px;animation:tw 7s ease-in-out infinite}
+@keyframes tw{0%{transform:translateX(0) rotate(90deg)}47%{transform:translateX(180px) rotate(90deg)}50%{transform:translateX(180px) rotate(-90deg)}97%{transform:translateX(0) rotate(-90deg)}100%{transform:translateX(0) rotate(90deg)}}
+.tl{position:relative}
+.walker{position:absolute;left:-11px;top:0;width:22px;height:22px;z-index:2;pointer-events:none;animation:wd 24s linear infinite}
+@keyframes wd{from{top:0;transform:rotate(180deg)}to{top:calc(100% - 22px);transform:rotate(180deg)}}
+.tl article.rv.on::before{animation:pop 1.1s ease both}
+@keyframes pop{0%{transform:scale(0) rotate(-120deg)}60%{transform:scale(1.35) rotate(15deg)}100%{transform:none}}
+.dots{position:relative;overflow:hidden}
+.dotbug{position:absolute;top:2px;left:0;width:26px;height:26px;filter:drop-shadow(0 0 1.4px #fff);animation:dw 16s linear infinite}
+.dotbug.rev{animation-name:dwr;animation-duration:20s}
+@keyframes dw{from{transform:translateX(-40px) rotate(90deg)}to{transform:translateX(calc(100vw + 20px)) rotate(90deg)}}
+@keyframes dwr{from{transform:translateX(calc(100vw + 20px)) rotate(-90deg)}to{transform:translateX(-40px) rotate(-90deg)}}
+@media(prefers-reduced-motion:reduce){.flyer,.burst{display:none}}
+</style>
+</head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lb" viewBox="0 0 40 40"><ellipse cx="20" cy="24" rx="15" ry="14" fill="#c8102e"/><circle cx="20" cy="9" r="6" fill="#1a1012"/><path d="M20 10v28" stroke="#1a1012" stroke-width="1.6"/><circle cx="13" cy="20" r="2.6" fill="#1a1012"/><circle cx="27" cy="20" r="2.6" fill="#1a1012"/><circle cx="12" cy="29" r="2.4" fill="#1a1012"/><circle cx="28" cy="29" r="2.4" fill="#1a1012"/><circle cx="17" cy="14.5" r="1.4" fill="#fff" opacity=".5"/></symbol></svg>
+<div id="hearts" aria-hidden="true"></div>
+
+<div id="login"><div id="lbg"></div>
+ <form class="card" id="f" autocomplete="off" onsubmit="return false">
+  <svg class="lb big"><use href="#lb"/></svg><h1>Nosso cantinho</h1>
+  <span class="gold"></span>
+  <p>Preparei um lugar especial para você. Cada detalhe aqui foi pensado com muito amor.</p>
+  <input id="u" placeholder="Usuário" aria-label="Usuário" autocapitalize="none">
+  <input id="p" type="password" autocapitalize="none" autocorrect="off" placeholder="Senha" aria-label="Senha">
+  <p id="err" role="alert"></p>
+  <button class="btn" id="go">Entrar no nosso mundo ❤️</button>
+ </form>
+</div>
+
+<main id="site">
+<section id="hero"><div class="wrap"><svg class="lb big"><use href="#lb"/></svg>
+ <h1>Para a mulher que transformou minha vida.</h1>
+ <p class="sub">Existem pessoas que chegam e mudam tudo. Você foi a minha.</p>
+ <div class="ph" data-i="0" data-c="Onde tudo ganhou cor."></div><span class="cap"></span>
+ <div class="count" id="count"><div><b id="d">0</b><span>dias</span></div><div><b id="h">0</b><span>horas</span></div><div><b id="m">0</b><span>minutos</span></div><div><b id="s">0</b><span>segundos</span></div></div>
+ <p>Um ano de conversas, descobertas, carinho, sorrisos e sentimentos que se tornaram uma das partes mais bonitas da minha vida.</p>
+ <p class="script" style="font-size:1.6rem">desde 13 de dezembro de 2025</p>
+</div></section>
+
+<div class="dots"></div><section id="historia"><div class="wrap">
+ <h2>Nossa história</h2>
+ <p class="center"><i>Como tudo começou, contado do jeito que o coração lembra.</i></p>
+ <div class="tl">
+  <article class="rv"><h3>O começo das conversas</h3><span class="date">13/12/2025 · A melhor decisão da minha vida</span><p>Foi numa conversa simples que algo começou a mudar. Eu ainda não sabia, mas ali nascia a história mais bonita que já vivi.</p></article>
+  <div class="ph rv" data-i="1" data-c="Nossos carinhos"></div><span class="cap"></span>
+  <article class="rv"><h3>A aproximação</h3><p>Aos poucos, falar com você virou o melhor momento do dia. Eu passei a esperar cada mensagem, cada resposta, cada risada.</p></article>
+  <article class="rv"><h3>A confiança</h3><p>Com você, eu aprendi que confiar é leve quando o outro cuida de você com sinceridade. Foi ficando fácil ser quem eu sou.</p></article>
+  <div class="ph rv" data-i="6" data-c="Nossos momentos"></div><span class="cap"></span>
+  <article class="rv"><h3>O sentimento que cresceu</h3><p>O carinho foi crescendo em silêncio, até que um dia percebi que já tinha virado amor.</p></article>
+  <article class="rv"><h3>Hoje</h3><span class="date">13/12/2026</span><p>Hoje você é minha alegria, meu abrigo, minha joaninha da sorte e minha gratidão. E a história continua.</p></article>
+ </div>
+</div></section>
+
+<section id="decl" style="background:var(--blush)"><div class="wrap">
+ <h2>O que você representa para mim</h2>
+ <p>Você é uma serva de Deus, uma mulher de fé e organista. Eu admiro a sua dedicação, a sua fé e a forma como você vive aquilo em que acredita. Isso inspira quem está perto de você, e me inspira todos os dias.</p>
+ <div class="ph" data-i="2" data-c="Sua beleza"></div><span class="cap"></span>
+ <p>Você tem o cabelo mais lindo do mundo, um rosto que eu acho perfeito e uma beleza que, para mim, não tem comparação. Mas a minha admiração vai muito além da aparência.</p>
+ <p>Você transformou minha vida. Você me faz extremamente feliz e me mostrou o verdadeiro significado do amor. Antes de você, eu não imaginava que alguém pudesse se tornar tão importante e ocupar um espaço tão especial no meu coração.</p>
+ <p>Sou grato a Deus por ter permitido que nossas histórias se encontrassem.</p>
+ <p class="quote" style="border-color:var(--gold);color:var(--wine)">Se eu pudesse escolher novamente, entre tantas pessoas e tantos caminhos, ainda desejaria encontrar você. Porque, entre tantas coisas bonitas que a vida poderia me proporcionar, conhecer você foi uma das mais especiais.</p>
+</div></section>
+
+<section id="fe"><div class="notes" aria-hidden="true">♪ ♫ ♩ ♬ ♪ ♫ ♩ ♬ ♪ ♫ ♩ ♬ ♪ ♫ ♩ ♬ ♪ ♫ ♩ ♬ ♪ ♫ ♩ ♬ ♪ ♫ ♩ ♬ ♪ ♫ ♩ ♬ ♪ ♫ ♩ ♬ ♪ ♫ ♩ ♬ ♪ ♫ ♩ ♬ ♪ ♫ ♩ ♬</div>
+ <div class="wrap" style="position:relative">
+ <h2>A beleza de uma mulher que carrega Deus no coração.</h2>
+ <p>Eu admiro a sua dedicação como serva de Deus e o seu amor pela música. Ver você como organista da CCB é ver a fé se transformar em som, com cuidado, entrega e delicadeza.</p>
+ <div class="ph" data-i="4" data-c="Meu presente"></div><span class="cap" style="color:var(--rose)"></span>
+ <p class="quote">Existe uma beleza que vai muito além daquilo que os olhos conseguem enxergar: a beleza de uma alma que busca a Deus.</p>
+ <p>Que cada hino que passa pelas suas mãos continue enchendo de paz os lugares por onde você passa, e a minha vida também.</p>
+</div></section>
+
+<section id="album"><div class="wrap" style="max-width:980px">
+ <h2>Nosso álbum</h2>
+ <p class="center"><i>Cada foto, uma lembrança. Toque para ampliar.</i></p>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;align-items:start">
+  <div class="ph rv" data-i="3" data-c="Você faz tudo florescer" style="margin:0"></div>
+  <div class="ph rv" data-i="7" data-c="Meu sorriso favorito" style="margin:0"></div>
+  <div class="ph rv" data-i="5" data-c="Para sempre em minhas lembranças" style="margin:0"></div>
+ </div>
+</div></section>
+
+<section id="motivos" style="background:var(--blush)"><div class="wrap">
+ <h2>Motivos pelos quais eu te amo</h2>
+ <p class="center"><i>Toque em cada coração.</i></p>
+ <div class="grid" id="reasons"></div>
+</div></section>
+
+<section id="carta"><div class="wrap">
+ <h2>Uma carta para você</h2>
+ <div class="paper rv">
+  <p>Meu amor,</p>
+  <p>Hoje faz um ano que nossa conversa começou, e eu fico pensando em como um dia comum pode mudar tudo. Naquele dia eu não sabia que estava começando a conhecer a pessoa que ia virar o meu mundo de cabeça para baixo, do jeito mais bonito.</p>
+  <p>Você mudou a minha maneira de enxergar o amor. Antes, eu achava que sabia o que era. Com você, aprendi que amar é cuidar, é ter paciência, é rir à toa e ficar em paz só de ouvir a sua voz.</p>
+  <p>Eu sou muito feliz por ter você na minha vida. Admiro a mulher que você é: a sua fé, a sua doçura, a sua dedicação, o jeito como você toca a música e as pessoas. Não existe nada em você que eu queira trocar.</p>
+  <p>Agradeço a Deus por ter colocado você no meu caminho. Foi um presente que eu não pedi com tantas palavras, mas que o coração del
